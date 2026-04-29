@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SmartQueue Dashboard</title>
+
+<meta http-equiv="refresh" content="5">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f9;
+}
+
+/* HEADER */
+.header {
+    background: #1e293b;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 22px;
+}
+
+/* MAIN GRID */
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* CARD STYLE */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+}
+
+/* TOKEN DISPLAY */
+.token {
+    font-size: 40px;
+    color: #16a34a;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* QUEUE LIST */
+li {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* BUTTON */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    📊 SmartQueue Dashboard
+</div>
+
+<div class="container">
+
+    <!-- CURRENT TOKEN -->
+    <div class="card">
+        <h3>Now Serving</h3>
+        <div class="token">
+            {{ current_user if current_user else "None" }}
+        </div>
+    </div>
+
+    <!-- NEXT USERS -->
+    <div class="card">
+        <h3>Waiting Queue</h3>
+        <ul>
+        {% for person in queue %}
+            <li>👤 {{ loop.index }} - {{ person }}</li>
+        {% else %}
+            <li>No users waiting</li>
+        {% endfor %}
+        </ul>
+    </div>
+
+    <!-- STATS -->
+    <div class="card">
+        <h3>Queue Stats</h3>
+        <p>Total Waiting: {{ queue|length }}</p>
+    </div>
+
+    <!-- ADMIN CONTROL -->
+    <div class="card">
+        <h3>Admin Control</h3>
+        <a href="/next">
+            <button class="btn">➡ Next Token</button>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

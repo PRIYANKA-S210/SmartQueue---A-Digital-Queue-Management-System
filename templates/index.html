@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>QueueLess</title>
+
+<meta http-equiv="refresh" content="5">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+    text-align: center;
+}
+
+.box {
+    background: rgba(255,255,255,0.05);
+    width: 420px;
+    margin: 50px auto;
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0px 0px 20px rgba(0,0,0,0.6);
+}
+
+input {
+    padding: 12px;
+    width: 85%;
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 10px;
+    outline: none;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    color: white;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.now-serving {
+    font-size: 22px;
+    color: #00ffcc;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+li {
+    padding: 8px;
+    border-bottom: 1px solid #444;
+}
+
+.success {
+    color: #00ffcc;
+    margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>🚀 QueueLess Check-In</h2>
+
+<!-- ✅ SUCCESS MESSAGE -->
+{% if message %}
+    <div class="success">{{ message }}</div>
+{% endif %}
+
+<form method="POST">
+    <input type="text" name="name" placeholder="Enter your name" required><br>
+    <button type="submit">Check In</button>
+</form>
+
+<br>
+
+<a href="/login">
+    <button>Admin Login</button>
+</a>
+
+<hr>
+<a href="/dashboard">
+    <button>📊 View Dashboard</button>
+</a>
+
+<!-- ✅ DASHBOARD -->
+<h2>📊 Live Queue</h2>
+
+<div class="now-serving">
+    Now Serving: {{ current_user if current_user else "None" }}
+</div>
+
+<h3>⏳ Waiting Queue ({{ queue|length }})</h3>
+
+<ul>
+{% for person in queue %}
+    <li>👤 {{ loop.index }} - {{ person }}</li>
+{% else %}
+    <li>No one in queue</li>
+{% endfor %}
+</ul>
+
+</div>
+
+</body>
+</html>
